@@ -2,7 +2,8 @@ import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default [
-  { ignores: ['dist/**', 'node_modules/**', 'examples/cap-app/node_modules/**'] },
+  // .claude holds worktrees of release branches, each a full copy with its own tsconfig.json.
+  { ignores: ['dist/**', 'node_modules/**', 'examples/cap-app/node_modules/**', '.claude/**'] },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
