@@ -1,6 +1,6 @@
 {
   "name": "cap-decisions",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "CAP plugin for decision models (Jev, Laya, Clef, …). Community project, not affiliated with SAP or TypeSafe.",
   "license": "MIT",
   "main": "dist/index.js",

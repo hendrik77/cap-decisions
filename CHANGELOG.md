@@ -2,6 +2,32 @@
 
 This changelog starts with 0.5.0. Earlier versions are described in the [GitHub releases](https://github.com/hendrik77/cap-decisions/releases) up to v0.4.3.
 
+## 0.10.1: Release candidate for 1.0.0
+
+The package behaves as in 0.10.0. This release prepares the npm publication and is the archive for the remaining acceptance runs; see the [hardening plan](docs/plans/hardening-for-1.0.md), tasks H10 to H12.
+
+### Breaking changes
+
+None.
+
+### Changed
+
+- `package.json` has `homepage` and `bugs`.
+- The error that `cds-plugin.js` logs for a leftover `cds.requires.systemone` points to the 0.10.0 entry of this changelog, because the README no longer has a migration section.
+- The release workflow runs `npm publish --dry-run` on the packed archive before it creates the GitHub release. Nothing is published to npm.
+- The test of the example app for its fixture rule fails when `examples/cap-app/test/data/decisions.json` is missing. Before, the message matched no keyword, and the mock's seeded choice happened to give the same answer.
+- `scripts/acceptance.cjs` (not part of the package): the note of a passed `limit scoreCriteria.min` check says "one fewer refused".
+- The development dependencies in the lockfile are updated; `npm audit` reports no critical or high finding in the development tree. The package has no runtime dependencies.
+- ESLint ignores the `.claude` directory.
+- 695 tests in all.
+
+### Documentation
+
+- [docs/acceptance.md](docs/acceptance.md) records the acceptance runs of 2026-10-29 against `cap-decisions-0.10.0.tgz`: TypeSafe Jev (12 passed, 1 skipped) and Cloudflare Clef (10 passed, 1 skipped).
+- [ADR 0009](docs/decisions/0009-npm-publication.md) proposes npm trusted publishing from the release workflow, with a staged version that the maintainer approves.
+- [ADR 0008](docs/decisions/0008-rename-to-cap-decisions.md) is accepted.
+- The README has no section "Migrating from cap-jev" any more; the table of new names is in the 0.10.0 entry below.
+
 ## 0.10.0: Renamed to cap-decisions
 
 The package serves decision models of several providers (TypeSafe Jev, Laya, Cloudflare Clef, SubQ Snap), so `cap-jev` is now `cap-decisions`. The reasons are in [ADR 0008](docs/decisions/0008-rename-to-cap-decisions.md); the new names are in the table below. The wire format is unchanged: requests, responses, the question types and the mock server's default path `/v1/systemone` stay, so no provider or server needs a change.
