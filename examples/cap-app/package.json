@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "@sap/cds": ">=9",
-    "cap-decisions": "^0.10.0"
+    "cap-decisions": "^0.10.1"
   },
   "cds": {
     "requires": {
