@@ -23,8 +23,9 @@ describe('example app with cds.test on the mock provider', () => {
     assert.equal(data.value, 'support');
   });
 
+  // Without the fixture rule the mock keywords send this message to support ("integration", "errors").
   test('routes a refund message to accounts through the fixture rule', async () => {
-    const { status, data } = await call({ message: 'Please give me my money back' }, alice);
+    const { status, data } = await call({ message: 'Money back: the integration returns errors' }, alice);
     assert.equal(status, 200);
     assert.equal(data.value, 'accounts');
   });
