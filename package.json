@@ -41,6 +41,10 @@
     "type": "git",
     "url": "https://github.com/hendrik77/cap-decisions.git"
   },
+  "homepage": "https://github.com/hendrik77/cap-decisions#readme",
+  "bugs": {
+    "url": "https://github.com/hendrik77/cap-decisions/issues"
+  },
   "keywords": [
     "sap",
     "cap",
