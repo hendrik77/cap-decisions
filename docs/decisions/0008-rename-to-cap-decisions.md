@@ -1,7 +1,7 @@
 # 8. Rename to `cap-decisions`
 
 **Date:** 2026-10-28
-**Status:** Proposed
+**Status:** Accepted (0.10.0)
 
 ## Context
 
